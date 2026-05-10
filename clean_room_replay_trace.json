@@ -1,0 +1,568 @@
+{
+  "schema": "pf-clean-room-onboarding-replay/v1",
+  "generated_at": "2026-05-10T12:43:49.131521+00:00",
+  "date": "2026-05-10",
+  "replay_type": "consumer_onboarding_cold_run",
+  "environment": {
+    "workspace": "/tmp/pf-clean-room-wbg0mfl1",
+    "api_url": "http://84.32.34.46:8080",
+    "python_version": "3.12.3",
+    "started_at": "2026-05-10T12:43:45.044868+00:00",
+    "completed_at": "2026-05-10T12:43:49.131521+00:00"
+  },
+  "entrypoint": {
+    "repo": "pf-consumer-quickstart",
+    "url": "https://github.com/sendoeth/pf-consumer-quickstart.git",
+    "readme_command": "python quickstart.py --producer post-fiat-signals --registry example_run/registry.json --signals example_run/signals.json --proof example_run/proof_surface.json --prices example_run/prices.csv --routing-config example_run/routing_policy.json --regime SYSTEMIC --duration 19"
+  },
+  "repos_cloned": {
+    "pf-consumer-quickstart": {
+      "url": "https://github.com/sendoeth/pf-consumer-quickstart.git",
+      "commit": "7dcee56726b018d3dd4daf838b589c5046904530"
+    },
+    "pf-consumer-adoption-ladder": {
+      "url": "https://github.com/sendoeth/pf-consumer-adoption-ladder.git",
+      "commit": "9f075291476f1fea4e7b99dfcf15c0391f2b49de"
+    },
+    "pf-onboarding-pathway": {
+      "url": "https://github.com/sendoeth/pf-onboarding-pathway.git",
+      "commit": "a60ff3a5f5583627751a970946a741d1184e6073"
+    },
+    "pf-signal-schema": {
+      "url": "https://github.com/sendoeth/pf-signal-schema.git",
+      "commit": "78a827848751ebb33512f9740a3996fe5dab8aa4"
+    }
+  },
+  "onboarding_path": [
+    {
+      "step_id": "1",
+      "title": "Clone public repos",
+      "description": "Clone consumer onboarding repos from GitHub using only public URLs",
+      "started_at": "2026-05-10T12:43:45.044885+00:00",
+      "completed_at": "2026-05-10T12:43:46.454740+00:00",
+      "commands_executed": 4,
+      "commands": [
+        {
+          "label": "git clone pf-consumer-quickstart",
+          "command": "git clone https://github.com/sendoeth/pf-consumer-quickstart.git /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "",
+          "stderr_excerpt": "Cloning into '/tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart'...\n"
+        },
+        {
+          "label": "git clone pf-consumer-adoption-ladder",
+          "command": "git clone https://github.com/sendoeth/pf-consumer-adoption-ladder.git /tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "",
+          "stderr_excerpt": "Cloning into '/tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder'...\n"
+        },
+        {
+          "label": "git clone pf-onboarding-pathway",
+          "command": "git clone https://github.com/sendoeth/pf-onboarding-pathway.git /tmp/pf-clean-room-wbg0mfl1/pf-onboarding-pathway",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "",
+          "stderr_excerpt": "Cloning into '/tmp/pf-clean-room-wbg0mfl1/pf-onboarding-pathway'...\n"
+        },
+        {
+          "label": "git clone pf-signal-schema",
+          "command": "git clone https://github.com/sendoeth/pf-signal-schema.git /tmp/pf-clean-room-wbg0mfl1/pf-signal-schema",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "",
+          "stderr_excerpt": "Cloning into '/tmp/pf-clean-room-wbg0mfl1/pf-signal-schema'...\n"
+        }
+      ],
+      "friction_points": [],
+      "fixes_applied": [],
+      "result": "Cloned 4/4 repos"
+    },
+    {
+      "step_id": "2",
+      "title": "Run quickstart example",
+      "description": "Execute the exact Quick Start command from the pf-consumer-quickstart README",
+      "started_at": "2026-05-10T12:43:46.454760+00:00",
+      "completed_at": "2026-05-10T12:43:46.505276+00:00",
+      "commands_executed": 1,
+      "commands": [
+        {
+          "label": "quickstart.py with bundled example_run/",
+          "command": "python3 /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/quickstart.py --producer post-fiat-signals --registry /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/example_run/registry.json --signals /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/example_run/signals.json --proof /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/example_run/proof_surface.json --prices /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/example_run/prices.csv --routing-config /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/example_run/routing_policy.json --regime SYSTEMIC --duration 19",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "\n============================================================\n  Consumer Verdict: post-fiat-signals\n============================================================\n  Trust Score:   0.65\n  Trust Grade:   C\n  Verdict:       TRUST_WITH_CAUTION\n============================================================\n\n  Pipeline Stages:\n  Stage                        Status   Time\n  --------------------------------------------------\n  [+] discovery                 PASS     0ms\n  [+] signal_fetch              PASS     0ms\n  [+] schema_validation         PASS     0ms\n  [+] routing_audit             PASS     0ms\n  [+] resolution_verification   PASS     0ms\n  [!] proof_verification        WARN     0ms\n  [!] full_audit                WARN     0ms\n\n  Trust Components:\n  schema_compliance         [####################] 1.00 (w=0.15)\n  freshness                 [##..................] 0.10 (w=0.15)\n  reputation                [###########.........] 0.59 (w=0.20)\n  drift_stability           [##############......] 0",
+          "stderr_excerpt": ""
+        }
+      ],
+      "friction_points": [],
+      "fixes_applied": [],
+      "result": "PASS \u2014 bundled example produces verdict"
+    },
+    {
+      "step_id": "3",
+      "title": "Run test suites cold",
+      "description": "Run pytest for each repo with no prior setup",
+      "started_at": "2026-05-10T12:43:46.505295+00:00",
+      "completed_at": "2026-05-10T12:43:48.616524+00:00",
+      "commands_executed": 4,
+      "commands": [
+        {
+          "label": "pytest pf-consumer-quickstart: ::TestSchemaValidationStage::test_missing_required_field PASSED [ 28%] ../../../",
+          "command": "python3 -m pytest /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/tests -v --tb=short",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/tests\ncollecting ... collected 112 items\n\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/tests/test_quickstart.py::TestStageResult::test_duration_tracking PASSED [  0%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/tests/test_quickstart.py::TestStageResult::test_initial_state PASSED [  1%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/tests/test_quickstart.py::TestStageResult::test_start_and_complete PASSED [  2%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/tests/test_quickstart.py::TestStageResult::test_to_dict PASSED [  3%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/tests/test_quickstart.py::TestDiscoveryStage::test_discovery_degraded_drift PASSED [  4%]\n../../../tmp/pf-clean",
+          "stderr_excerpt": ""
+        },
+        {
+          "label": "pytest pf-consumer-adoption-ladder: pf-consumer-adoption-ladder/tests/test_ladder.py::TestDiscoverEvaluator::test_di",
+          "command": "python3 -m pytest /tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/tests -v --tb=short",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/tests\ncollecting ... collected 145 items\n\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/tests/test_ladder.py::TestHelpers::test_grade_ord PASSED [  0%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/tests/test_ladder.py::TestHelpers::test_now_iso_format PASSED [  1%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/tests/test_ladder.py::TestHelpers::test_report_id_format PASSED [  2%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/tests/test_ladder.py::TestHelpers::test_round6_float PASSED [  2%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/tests/test_ladder.py::TestHelpers::test_round6_non_float PASSED [  3%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-consume",
+          "stderr_excerpt": ""
+        },
+        {
+          "label": "pytest pf-onboarding-pathway: _consumption_without_artifact PASSED [ 21%] ../../../tmp/pf-clean-room-wbg0mfl1/",
+          "command": "python3 -m pytest /tmp/pf-clean-room-wbg0mfl1/pf-onboarding-pathway/tests -v --tb=short",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/pf-clean-room-wbg0mfl1/pf-onboarding-pathway/tests\ncollecting ... collected 152 items\n\n../../../tmp/pf-clean-room-wbg0mfl1/pf-onboarding-pathway/tests/test_pathway.py::TestSchemaStructure::test_defs_checkpoint PASSED [  0%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-onboarding-pathway/tests/test_pathway.py::TestSchemaStructure::test_defs_checkpoint_def PASSED [  1%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-onboarding-pathway/tests/test_pathway.py::TestSchemaStructure::test_defs_checkpoint_validation PASSED [  1%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-onboarding-pathway/tests/test_pathway.py::TestSchemaStructure::test_defs_count PASSED [  2%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-onboarding-pathway/tests/test_pathway.py::TestSchemaStructure::test_defs_hash_chain PASSED [  3%]\n../../../tmp/pf-cle",
+          "stderr_excerpt": ""
+        },
+        {
+          "label": "pytest pf-signal-schema: _schema_version_invalid PASSED [ 35%] ../../../tmp/pf-clean-room-wbg0mfl1/pf-sig",
+          "command": "python3 -m pytest /tmp/pf-clean-room-wbg0mfl1/pf-signal-schema/tests -v --tb=short",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/pf-clean-room-wbg0mfl1/pf-signal-schema/tests\ncollecting ... collected 92 items\n\n../../../tmp/pf-clean-room-wbg0mfl1/pf-signal-schema/tests/test_validate_signal.py::TestSchemaLoading::test_schema_loads PASSED [  1%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-signal-schema/tests/test_validate_signal.py::TestSchemaLoading::test_schema_has_signal_def PASSED [  2%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-signal-schema/tests/test_validate_signal.py::TestSchemaLoading::test_schema_has_batch_def PASSED [  3%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-signal-schema/tests/test_validate_signal.py::TestSchemaLoading::test_schema_version PASSED [  4%]\n../../../tmp/pf-clean-room-wbg0mfl1/pf-signal-schema/tests/test_validate_signal.py::TestSchemaLoading::test_schema_draft_2020_12 PASSED [  5%]\n../../../tmp/pf-cl",
+          "stderr_excerpt": ""
+        }
+      ],
+      "friction_points": [],
+      "fixes_applied": [],
+      "result": "All test suites executed"
+    },
+    {
+      "step_id": "4",
+      "title": "Fetch live signals",
+      "description": "Fetch /signals/latest from live API at http://84.32.34.46:8080",
+      "started_at": "2026-05-10T12:43:48.616547+00:00",
+      "completed_at": "2026-05-10T12:43:48.640353+00:00",
+      "commands_executed": 1,
+      "commands": [
+        {
+          "label": "Fetch /signals/latest",
+          "command": "curl -s http://84.32.34.46:8080/signals/latest",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "{\n  \"schema\": \"pf-sovereign-signals/v1\",\n  \"producer_id\": \"post-fiat-signals\",\n  \"source_wallet\": \"rfLJ4ZRnqmGFLAcMvCD56nKGbjpdTJmMqo\",\n  \"generated_at\": \"2026-05-10T12:43:48.639Z\",\n  \"regime\": {\n    \"state\": \"SYSTEMIC\",\n    \"confidence\": 77,\n    \"duration_days\": 65,\n    \"proximity\": 0.012,\n    \"regime_policy\": \"SUPPRESS_DIRECTION\"\n  },\n  \"signals\": {\n    \"published\": [\n      {\n        \"signal_id\": \"pf-BTC-1778417028639\",\n        \"symbol\": \"BTC\",\n        \"direction\": \"NEUTRAL\",\n        \"signal_t",
+          "stderr_excerpt": ""
+        }
+      ],
+      "friction_points": [],
+      "fixes_applied": [],
+      "result": "PASS \u2014 4 published signals, schema pf-sovereign-signals/v1"
+    },
+    {
+      "step_id": "5",
+      "title": "Quickstart with raw live signals (cold run)",
+      "description": "Attempt to run quickstart directly with the raw /signals/latest payload",
+      "started_at": "2026-05-10T12:43:48.640364+00:00",
+      "completed_at": "2026-05-10T12:43:48.825361+00:00",
+      "commands_executed": 2,
+      "commands": [
+        {
+          "label": "quickstart.py with raw /signals/latest payload",
+          "command": "python3 /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/quickstart.py --producer post-fiat-signals --signals /tmp/pf-clean-room-wbg0mfl1/raw_live_signals.json --proof /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/example_run/proof_surface.json --regime SYSTEMIC --duration 65",
+          "returncode": 1,
+          "success": false,
+          "stdout_excerpt": "",
+          "stderr_excerpt": "Traceback (most recent call last):\n  File \"/tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/quickstart.py\", line 1725, in <module>\n    main()\n  File \"/tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/quickstart.py\", line 1699, in main\n    verdict = pipeline.run(\n              ^^^^^^^^^^^^^\n  File \"/tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/quickstart.py\", line 1418, in run\n    fetch_result, self.signals = run_signal_fetch(\n                                 ^^^^^^^^^^^^^^^^^\n  File \"/tm"
+        },
+        {
+          "label": "quickstart.py with extracted published[] array",
+          "command": "python3 /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/quickstart.py --producer post-fiat-signals --signals /tmp/pf-clean-room-wbg0mfl1/extracted_live_signals.json --proof /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/example_run/proof_surface.json --regime SYSTEMIC --duration 65 --json -o /tmp/pf-clean-room-wbg0mfl1/raw_verdict.json",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "{\n  \"meta\": {\n    \"quickstart_version\": \"1.0.0\",\n    \"protocol_version\": \"1.0.0\",\n    \"generated_at\": \"2026-05-10T12:43:48.818076+00:00\",\n    \"producer_id\": \"post-fiat-signals\",\n    \"content_hash\": \"43cc43f7a1d471dd\"\n  },\n  \"verdict\": {\n    \"trust_score\": 0.34,\n    \"trust_grade\": \"F\",\n    \"trust_verdict\": \"DO_NOT_TRUST\",\n    \"hard_gate_failures\": [\n      \"schema_failure\"\n    ]\n  },\n  \"stages\": [\n    {\n      \"stage\": \"discovery\",\n      \"status\": \"SKIP\",\n      \"duration_ms\": 0.0,\n      \"details\": {\n        \"reason\": \"No registry provided, skipping discovery stage\"\n      },\n      \"findings\": []\n    },\n    {\n      \"stage\": \"signal_fetch\",\n      \"status\": \"PASS\",\n      \"duration_ms\": 0.1,\n      \"details\": {\n        \"n_signals\": 4,\n        \"symbols\": {\n          \"BTC\": 1,\n          \"ETH\": 1,\n          \"SOL\": 1,\n          \"LINK\": 1\n        },\n        \"directions\": {\n          \"bullish\": 0,\n          \"bearish\": 0\n        },\n        \"actions\": {\n          \"EXECUTE\": 4,\n          \"WITHHOLD\": 0,\n",
+          "stderr_excerpt": "Verdict written to /tmp/pf-clean-room-wbg0mfl1/raw_verdict.json\n"
+        }
+      ],
+      "friction_points": [
+        {
+          "friction_id": "F-FORMAT-MISMATCH",
+          "description": "Live /signals/latest returns nested {signals:{published:[...]}} but quickstart expects flat [signal, ...] array",
+          "observed": "AttributeError: 'str' object has no attribute 'get'",
+          "expected": "Quickstart accepts the raw API response directly",
+          "severity": "HIGH",
+          "step_id": "5"
+        },
+        {
+          "friction_id": "F-DIRECTION-NEUTRAL",
+          "description": "Live signals use NEUTRAL direction during SYSTEMIC regime; canonical schema only allows bullish/bearish",
+          "observed": "direction field fails validation for 4/4 signals. Common errors: [{'field': 'producer_id', 'count': 4}, {'field': 'action', 'count': 4}, {'field': 'schema_version', 'count': 4}, {'field': 'direction', 'count': 4}]",
+          "expected": "Schema accepts NEUTRAL direction or producer maps NEUTRAL to bearish+WITHHOLD",
+          "severity": "HIGH",
+          "step_id": "5"
+        },
+        {
+          "friction_id": "F-MISSING-FIELDS",
+          "description": "Live signals lack required schema fields: action, schema_version, producer_id (per signal)",
+          "observed": "Signals have policy_gates_applied but no action/schema_version/producer_id",
+          "expected": "Each signal carries action (EXECUTE/WITHHOLD/INVERT), schema_version, producer_id",
+          "severity": "HIGH",
+          "step_id": "5"
+        }
+      ],
+      "fixes_applied": [],
+      "result": "FAIL \u2014 raw live signals not compatible with quickstart schema"
+    },
+    {
+      "step_id": "6",
+      "title": "Apply adapter fix",
+      "description": "Create minimal adapter to bridge live API format to canonical schema format",
+      "started_at": "2026-05-10T12:43:48.825382+00:00",
+      "completed_at": "2026-05-10T12:43:48.825600+00:00",
+      "commands_executed": 1,
+      "commands": [
+        {
+          "label": "Adapter: 4 published + 0 suppressed \u2192 4 adapted signals",
+          "command": "python3 adapt_live_signals.py --url http://84.32.34.46:8080/signals/latest -o adapted_signals.json",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "Adapted 4 signals",
+          "stderr_excerpt": ""
+        }
+      ],
+      "friction_points": [],
+      "fixes_applied": [
+        {
+          "fix_id": "FIX-DIRECTION",
+          "description": "Map NEUTRAL\u2192bearish with action=WITHHOLD (capital preservation posture)",
+          "fix_type": "field_mapping",
+          "detail": "NEUTRAL direction \u2192 bearish + WITHHOLD. BULLISH\u2192bullish+EXECUTE. BEARISH\u2192bearish+EXECUTE.",
+          "step_id": "6"
+        },
+        {
+          "fix_id": "FIX-SCHEMA-FIELDS",
+          "description": "Add missing per-signal fields: producer_id, action, schema_version",
+          "fix_type": "field_injection",
+          "detail": "producer_id from envelope, action derived from policy_gates_applied, schema_version='1.0.0'",
+          "step_id": "6"
+        },
+        {
+          "fix_id": "FIX-FORMAT",
+          "description": "Flatten nested {signals:{published:[...]}} to flat [signal, ...] array",
+          "fix_type": "structure_transform",
+          "detail": "Extract signals.published + signals.suppressed into flat array",
+          "step_id": "6"
+        }
+      ],
+      "result": "PASS \u2014 4 signals adapted to canonical format"
+    },
+    {
+      "step_id": "7",
+      "title": "Quickstart with adapted live signals (rerun after fix)",
+      "description": "Rerun quickstart with adapter-fixed signals from live API",
+      "started_at": "2026-05-10T12:43:48.825608+00:00",
+      "completed_at": "2026-05-10T12:43:48.879072+00:00",
+      "commands_executed": 1,
+      "commands": [
+        {
+          "label": "quickstart.py with adapted live signals",
+          "command": "python3 /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/quickstart.py --producer post-fiat-signals --signals /tmp/pf-clean-room-wbg0mfl1/adapted_signals.json --proof /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/example_run/proof_surface.json --routing-config /tmp/pf-clean-room-wbg0mfl1/pf-consumer-quickstart/example_run/routing_policy.json --regime SYSTEMIC --duration 65 --json -o /tmp/pf-clean-room-wbg0mfl1/adapted_verdict.json",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "{\n  \"meta\": {\n    \"quickstart_version\": \"1.0.0\",\n    \"protocol_version\": \"1.0.0\",\n    \"generated_at\": \"2026-05-10T12:43:48.871816+00:00\",\n    \"producer_id\": \"post-fiat-signals\",\n    \"content_hash\": \"86be57dfdaa2fd2e\"\n  },\n  \"verdict\": {\n    \"trust_score\": 0.5478,\n    \"trust_grade\": \"C\",\n    \"trust_verdict\": \"TRUST_WITH_CAUTION\",\n    \"hard_gate_failures\": []\n  },\n  \"stages\": [\n    {\n      \"stage\": \"discovery\",\n      \"status\": \"SKIP\",\n      \"duration_ms\": 0.0,\n      \"details\": {\n        \"reason\": \"No registry provided, skipping discovery stage\"\n      },\n      \"findings\": []\n    },\n    {\n      \"stage\": \"signal_fetch\",\n      \"status\": \"PASS\",\n      \"duration_ms\": 0.1,\n      \"details\": {\n        \"n_signals\": 4,\n        \"symbols\": {\n          \"BTC\": 1,\n          \"ETH\": 1,\n          \"SOL\": 1,\n          \"LINK\": 1\n        },\n        \"directions\": {\n          \"bullish\": 0,\n          \"bearish\": 4\n        },\n        \"actions\": {\n          \"EXECUTE\": 0,\n          \"WITHHOLD\": 4,\n          \"INVERT\": ",
+          "stderr_excerpt": "Verdict written to /tmp/pf-clean-room-wbg0mfl1/adapted_verdict.json\n"
+        }
+      ],
+      "friction_points": [],
+      "fixes_applied": [],
+      "result": "PASS \u2014 Score 0.5478, Grade C, Verdict TRUST_WITH_CAUTION, Schema PASS, Hard gates: none"
+    },
+    {
+      "step_id": "8",
+      "title": "Adoption ladder with bundled artifacts",
+      "description": "Run pf-consumer-adoption-ladder with its included consumer_artifacts/",
+      "started_at": "2026-05-10T12:43:48.879087+00:00",
+      "completed_at": "2026-05-10T12:43:49.041697+00:00",
+      "commands_executed": 2,
+      "commands": [
+        {
+          "label": "climb_ladder.py with bundled consumer_artifacts/",
+          "command": "python3 /tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/climb_ladder.py --artifacts /tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/consumer_artifacts --producer sendoeth -o /tmp/pf-clean-room-wbg0mfl1/ladder_bundled.json --summary",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "========================================================================\n  CONSUMER ADOPTION LADDER\n========================================================================\n  Producer:    sendoeth\n  Current:     TRUST (5 of 5 stages passed)\n  Next:        (all stages passed \u2014 no further action needed)\n  Grade:       A (100.0%)\n\n  DISCOVER     [PASSED]      5/5 checks ok\n  EVALUATE     [PASSED]      7/7 checks ok\n  INTEGRATE    [PASSED]      7/7 checks ok\n  MONITOR      [PASSED]      8/8 checks ok\n  TRUST        [PASSED]      10/10 checks ok\n========================================================================\n",
+          "stderr_excerpt": "Adoption ladder: sendoeth \u2014 TRUST (5/5 stages passed, grade A)\nReport written to: /tmp/pf-clean-room-wbg0mfl1/ladder_bundled.json\n"
+        },
+        {
+          "label": "verify_ladder.py on bundled report",
+          "command": "python3 /tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/verify_ladder.py /tmp/pf-clean-room-wbg0mfl1/ladder_bundled.json",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "=== Adoption Ladder Verification ===\nTotal checks: 695\nPassed: 695\nFailed: 0\nGrade: A (100.0%)\n\nPer-category:\n  structure: 20/20 (A)\n  version: 3/3 (A)\n  meta: 12/12 (A)\n  stage_structure: 120/120 (A)\n  stage_ordering: 5/5 (A)\n  prerequisite_logic: 21/21 (A)\n  check_id_format: 174/174 (A)\n  check_consistency: 158/158 (A)\n  completion_criteria_logic: 10/10 (A)\n  blocker_remediation_link: 5/5 (A)\n  source_artifacts_check: 53/53 (A)\n  receipt_integrity: 26/26 (A)\n  current_stage_logic: 3/3 (A)\n  next_command_logic: 3/3 (A)\n  progress_summary_logic: 16/16 (A)\n  hash_chain: 20/20 (A)\n  limitations: 31/31 (A)\n  cross_stage_consistency: 15/15 (A)\n",
+          "stderr_excerpt": ""
+        }
+      ],
+      "friction_points": [],
+      "fixes_applied": [],
+      "result": "PASS \u2014 bundled artifacts produce full ladder report"
+    },
+    {
+      "step_id": "9",
+      "title": "Adoption ladder with live API data (cold run)",
+      "description": "Attempt adoption ladder with only live API signal data",
+      "started_at": "2026-05-10T12:43:49.041734+00:00",
+      "completed_at": "2026-05-10T12:43:49.087123+00:00",
+      "commands_executed": 1,
+      "commands": [
+        {
+          "label": "climb_ladder.py with live signal_sample.json only",
+          "command": "python3 /tmp/pf-clean-room-wbg0mfl1/pf-consumer-adoption-ladder/climb_ladder.py --artifacts /tmp/pf-clean-room-wbg0mfl1/live_ladder_artifacts --producer post-fiat-signals -o /tmp/pf-clean-room-wbg0mfl1/ladder_live.json --summary",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "========================================================================\n  CONSUMER ADOPTION LADDER\n========================================================================\n  Producer:    post-fiat-signals\n  Current:     DISCOVER (0 of 5 stages passed)\n  Next:        python3 discover_producers.py --registry registry.json --filters '{\"min_reputation\": \"C\"}' -o discovery_result.json\n  Grade:       F (0.0%)\n\n  DISCOVER     [BLOCKED]     0/5 checks <-- YOU ARE HERE\n    Blockers:  Neither discovery_result.json nor registry.json found\n    Blockers:  No producer entries found\n    Blockers:  No reputation grade found\n    Blockers:  No endpoint found\n    Blockers:  No schema reference found\n    Next cmd:  python3 discover_producers.py --registry registry.json --filters '{\"min_reputation\": \"C\"}' -o discovery_result.json\n  EVALUATE     [NOT_REACHED] \n  INTEGRATE    [NOT_REACHED] \n  MONITOR      [NOT_REACHED] \n  TRUST        [NOT_REACHED] \n==========================================================",
+          "stderr_excerpt": "Adoption ladder: post-fiat-signals \u2014 DISCOVER (0/5 stages passed, grade F)\nReport written to: /tmp/pf-clean-room-wbg0mfl1/ladder_live.json\n"
+        }
+      ],
+      "friction_points": [
+        {
+          "friction_id": "F-LADDER-FILENAMES",
+          "description": "Ladder expects specific artifact filenames (discovery_result.json, health_report.json, etc.) \u2014 a fresh operator with only API access has none of these",
+          "observed": "DISCOVER BLOCKED \u2014 0/5 stages passed, Grade F",
+          "expected": "Ladder accepts API endpoint URL or has built-in adapter for /signals/latest payload",
+          "severity": "MEDIUM",
+          "step_id": "9"
+        }
+      ],
+      "fixes_applied": [],
+      "result": "EXPECTED FAIL \u2014 ladder requires pre-generated artifact files, not raw API data"
+    },
+    {
+      "step_id": "10",
+      "title": "Onboarding pathway scanner",
+      "description": "Run pf-onboarding-pathway consumer scan with live signal data",
+      "started_at": "2026-05-10T12:43:49.087143+00:00",
+      "completed_at": "2026-05-10T12:43:49.131261+00:00",
+      "commands_executed": 1,
+      "commands": [
+        {
+          "label": "scan_pathway.py --role CONSUMER with live signal data",
+          "command": "python3 /tmp/pf-clean-room-wbg0mfl1/pf-onboarding-pathway/scan_pathway.py --role CONSUMER --discovery-result /tmp/pf-clean-room-wbg0mfl1/raw_live_signals.json -o /tmp/pf-clean-room-wbg0mfl1/pathway_report.json --summary",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "",
+          "stderr_excerpt": "Report written to /tmp/pf-clean-room-wbg0mfl1/pathway_report.json\nOnboarding Pathway Report: CONSUMER\nDate: 2026-05-10  |  Report ID: PATH-CONSUMER-20260510T124349Z\n\nProgress: 0/8 checkpoints completed\n  Completed: 0  |  Pending: 1  |  Blocked: 7  |  Skipped: 0\n  Completion Rate: 0.0%\n  Readiness: BLOCKED\n\nCheckpoints:\n  [..]  1. C-DISCOVERY: Discovery Protocol (3/5 checks)\n  [XX] 2. C-SCHEMA: Schema Compliance (0/1 checks) (blocked by: C-DISCOVERY)\n  [XX] 3. C-ROUTING: Routing Configuration (0/"
+        }
+      ],
+      "friction_points": [
+        {
+          "friction_id": "F-PATHWAY-TEMPLATES",
+          "description": "Next-step commands use placeholder paths (e.g. <REGISTRY_URL>) with no pointer to where a live registry actually exists",
+          "observed": "Next step: python3 discover_producers.py --registry-url <REGISTRY_URL>",
+          "expected": "Next step includes the actual live API URL or discovery endpoint",
+          "severity": "LOW",
+          "step_id": "10"
+        }
+      ],
+      "fixes_applied": [],
+      "result": "PARTIAL \u2014 pathway runs but shows BLOCKED (0/8 completed)"
+    },
+    {
+      "step_id": "11",
+      "title": "Verify schema direction enum gap",
+      "description": "Check canonical producer_signal_schema.json for direction enum definition",
+      "started_at": "2026-05-10T12:43:49.131277+00:00",
+      "completed_at": "2026-05-10T12:43:49.131486+00:00",
+      "commands_executed": 1,
+      "commands": [
+        {
+          "label": "Schema direction enum: ['bullish', 'bearish']",
+          "command": "cat /tmp/pf-clean-room-wbg0mfl1/pf-signal-schema/producer_signal_schema.json | jq '.$defs.direction'",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "{\n  \"type\": \"string\",\n  \"enum\": [\n    \"bullish\",\n    \"bearish\"\n  ],\n  \"description\": \"Predicted price direction over the horizon window. 'bullish' = price expected to rise, 'bearish' = price expected to fall. NOTE: during SYSTEMIC regime, bearish signals typically express capital preservation (low confidence), not high-conviction short recommendations. Consumers should check the 'action' field to determine whether to act.\"\n}",
+          "stderr_excerpt": ""
+        }
+      ],
+      "friction_points": [
+        {
+          "friction_id": "F-SCHEMA-GAP",
+          "description": "Canonical schema direction enum is [\"bullish\", \"bearish\"] \u2014 no neutral option. But the sovereign signal delivery correctly emits NEUTRAL during SYSTEMIC regime (direction suppressed by policy gate). This is a genuine protocol gap: the schema was designed before regime-conditional direction suppression existed.",
+          "observed": "direction enum = ['bullish', 'bearish']",
+          "expected": "direction enum includes neutral, or schema documents that NEUTRAL maps to bearish+WITHHOLD",
+          "severity": "HIGH",
+          "step_id": "11"
+        }
+      ],
+      "fixes_applied": [],
+      "result": "Confirmed: direction enum = ['bullish', 'bearish']"
+    },
+    {
+      "step_id": "12",
+      "title": "Final rerun verdict",
+      "description": "Confirm reproducibility: cold run fails at schema, adapter fix produces passing verdict",
+      "started_at": "2026-05-10T12:43:49.131500+00:00",
+      "completed_at": "2026-05-10T12:43:49.131517+00:00",
+      "commands_executed": 1,
+      "commands": [
+        {
+          "label": "Before/after verdict comparison",
+          "command": "(comparison of cold-run vs adapter-fix verdicts)",
+          "returncode": 0,
+          "success": true,
+          "stdout_excerpt": "BEFORE (raw live signals): Grade F, Score 0.34, Verdict DO_NOT_TRUST, Hard gates: ['schema_failure']\nAFTER (adapted signals):  Grade C, Score 0.5478, Verdict TRUST_WITH_CAUTION, Hard gates: []",
+          "stderr_excerpt": ""
+        }
+      ],
+      "friction_points": [],
+      "fixes_applied": [],
+      "result": "Cold-run: schema FAIL \u2192 Adapter fix: schema PASS. Reproducible."
+    }
+  ],
+  "friction_log": {
+    "total_friction_points": 6,
+    "by_severity": {
+      "HIGH": 4,
+      "MEDIUM": 1,
+      "LOW": 1
+    },
+    "friction_points": [
+      {
+        "friction_id": "F-FORMAT-MISMATCH",
+        "description": "Live /signals/latest returns nested {signals:{published:[...]}} but quickstart expects flat [signal, ...] array",
+        "observed": "AttributeError: 'str' object has no attribute 'get'",
+        "expected": "Quickstart accepts the raw API response directly",
+        "severity": "HIGH",
+        "step_id": "5"
+      },
+      {
+        "friction_id": "F-DIRECTION-NEUTRAL",
+        "description": "Live signals use NEUTRAL direction during SYSTEMIC regime; canonical schema only allows bullish/bearish",
+        "observed": "direction field fails validation for 4/4 signals. Common errors: [{'field': 'producer_id', 'count': 4}, {'field': 'action', 'count': 4}, {'field': 'schema_version', 'count': 4}, {'field': 'direction', 'count': 4}]",
+        "expected": "Schema accepts NEUTRAL direction or producer maps NEUTRAL to bearish+WITHHOLD",
+        "severity": "HIGH",
+        "step_id": "5"
+      },
+      {
+        "friction_id": "F-MISSING-FIELDS",
+        "description": "Live signals lack required schema fields: action, schema_version, producer_id (per signal)",
+        "observed": "Signals have policy_gates_applied but no action/schema_version/producer_id",
+        "expected": "Each signal carries action (EXECUTE/WITHHOLD/INVERT), schema_version, producer_id",
+        "severity": "HIGH",
+        "step_id": "5"
+      },
+      {
+        "friction_id": "F-LADDER-FILENAMES",
+        "description": "Ladder expects specific artifact filenames (discovery_result.json, health_report.json, etc.) \u2014 a fresh operator with only API access has none of these",
+        "observed": "DISCOVER BLOCKED \u2014 0/5 stages passed, Grade F",
+        "expected": "Ladder accepts API endpoint URL or has built-in adapter for /signals/latest payload",
+        "severity": "MEDIUM",
+        "step_id": "9"
+      },
+      {
+        "friction_id": "F-PATHWAY-TEMPLATES",
+        "description": "Next-step commands use placeholder paths (e.g. <REGISTRY_URL>) with no pointer to where a live registry actually exists",
+        "observed": "Next step: python3 discover_producers.py --registry-url <REGISTRY_URL>",
+        "expected": "Next step includes the actual live API URL or discovery endpoint",
+        "severity": "LOW",
+        "step_id": "10"
+      },
+      {
+        "friction_id": "F-SCHEMA-GAP",
+        "description": "Canonical schema direction enum is [\"bullish\", \"bearish\"] \u2014 no neutral option. But the sovereign signal delivery correctly emits NEUTRAL during SYSTEMIC regime (direction suppressed by policy gate). This is a genuine protocol gap: the schema was designed before regime-conditional direction suppression existed.",
+        "observed": "direction enum = ['bullish', 'bearish']",
+        "expected": "direction enum includes neutral, or schema documents that NEUTRAL maps to bearish+WITHHOLD",
+        "severity": "HIGH",
+        "step_id": "11"
+      }
+    ]
+  },
+  "fixes_applied": {
+    "total_fixes": 3,
+    "fixes": [
+      {
+        "fix_id": "FIX-DIRECTION",
+        "description": "Map NEUTRAL\u2192bearish with action=WITHHOLD (capital preservation posture)",
+        "fix_type": "field_mapping",
+        "detail": "NEUTRAL direction \u2192 bearish + WITHHOLD. BULLISH\u2192bullish+EXECUTE. BEARISH\u2192bearish+EXECUTE.",
+        "step_id": "6"
+      },
+      {
+        "fix_id": "FIX-SCHEMA-FIELDS",
+        "description": "Add missing per-signal fields: producer_id, action, schema_version",
+        "fix_type": "field_injection",
+        "detail": "producer_id from envelope, action derived from policy_gates_applied, schema_version='1.0.0'",
+        "step_id": "6"
+      },
+      {
+        "fix_id": "FIX-FORMAT",
+        "description": "Flatten nested {signals:{published:[...]}} to flat [signal, ...] array",
+        "fix_type": "structure_transform",
+        "detail": "Extract signals.published + signals.suppressed into flat array",
+        "step_id": "6"
+      }
+    ]
+  },
+  "before_after": {
+    "cold_run_raw": {
+      "trust_score": 0.34,
+      "trust_grade": "F",
+      "trust_verdict": "DO_NOT_TRUST",
+      "hard_gate_failures": [
+        "schema_failure"
+      ],
+      "schema_validation": "FAIL"
+    },
+    "after_fix_adapted": {
+      "trust_score": 0.5478,
+      "trust_grade": "C",
+      "trust_verdict": "TRUST_WITH_CAUTION",
+      "hard_gate_failures": [],
+      "schema_validation": "PASS"
+    },
+    "improvement": {
+      "schema_validation": "FAIL \u2192 PASS",
+      "trust_grade": "F \u2192 C",
+      "trust_score": "0.34 \u2192 0.5478",
+      "hard_gates": "['schema_failure'] \u2192 []"
+    }
+  },
+  "reproducibility_verdict": {
+    "verdict": "REPRODUCIBLE_WITH_ADAPTER",
+    "detail": "Bundled examples work out of the box. Live API signals require a format adapter to bridge the gap between the sovereign signal delivery schema and the canonical producer signal schema. With the adapter, the path is fully reproducible.",
+    "bundled_examples_work": true,
+    "live_api_raw_works": false,
+    "live_api_adapted_works": true,
+    "private_clarification_needed": false,
+    "adapter_needed": true
+  },
+  "test_results": {
+    "pf-consumer-quickstart": {
+      "suite_ran": true,
+      "commit": "7dcee56726b018d3dd4daf838b589c5046904530"
+    },
+    "pf-consumer-adoption-ladder": {
+      "suite_ran": true,
+      "commit": "9f075291476f1fea4e7b99dfcf15c0391f2b49de"
+    },
+    "pf-onboarding-pathway": {
+      "suite_ran": true,
+      "commit": "a60ff3a5f5583627751a970946a741d1184e6073"
+    },
+    "pf-signal-schema": {
+      "suite_ran": true,
+      "commit": "78a827848751ebb33512f9740a3996fe5dab8aa4"
+    }
+  },
+  "source_hashes": {
+    "content_hash": "c1654c689a676e0e1fe2624012ae8c08245d07c98124f7c92e90af4acd97daf1",
+    "algorithm": "SHA-256",
+    "live_signal_payload_sha256": "4cb4bb3af767a0c34a93fa3eedf7e12a72f8070fe21d12621441d5fe46cde8fe"
+  }
+}
